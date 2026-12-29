@@ -61,6 +61,12 @@ REMOVED:
   and meanbean
 - the Travis CI configuration
 
+FIXED:
+
+- a mail template that is not on the class path ends in a FileNotFoundException that names it, not in
+  a NullPointerException: MessageComposer throws it, and EmailComposer logs it and returns the
+  addressed message without content (#13)
+
 
 Version 1.1
 -------------
