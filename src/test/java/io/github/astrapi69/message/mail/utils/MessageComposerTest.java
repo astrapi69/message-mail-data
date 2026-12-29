@@ -25,7 +25,9 @@
 package io.github.astrapi69.message.mail.utils;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.io.FileNotFoundException;
 import java.util.Locale;
 import java.util.Map;
 
@@ -68,6 +70,15 @@ class MessageComposerTest
 			template.getSubject());
 		assertEquals("Dear $recipientFullName, $memberUsername writes: $messagePart",
 			template.getContent());
+	}
+
+	@Test
+	void createMessageModel_reportsTheMissingLocalizedTemplate()
+	{
+		final FileNotFoundException exception = assertThrows(FileNotFoundException.class,
+			() -> MessageComposer.createMessageModel(Map.of(), RESPONSE, Locale.GERMAN));
+
+		assertEquals(RESPONSE + "_de.xml", exception.getMessage());
 	}
 
 	@Test

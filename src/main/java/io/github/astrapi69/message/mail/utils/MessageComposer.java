@@ -24,6 +24,7 @@
  */
 package io.github.astrapi69.message.mail.utils;
 
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.StringWriter;
@@ -102,6 +103,10 @@ public class MessageComposer
 	public static MessageContent getEmailTemplate(String name) throws IOException
 	{
 		InputStream is = ClassExtensions.getResourceAsStream(name);
+		if (is == null)
+		{
+			throw new FileNotFoundException(name);
+		}
 		Map<String, Class<?>> aliases = new HashMap<>();
 		aliases.put("message", MessageContent.class);
 		String xmlString = new String(ReadFileExtensions.toByteArray(is), StandardCharsets.UTF_8);

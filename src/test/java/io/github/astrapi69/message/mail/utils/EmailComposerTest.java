@@ -25,6 +25,7 @@
 package io.github.astrapi69.message.mail.utils;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 import java.util.Locale;
 
@@ -61,6 +62,17 @@ class EmailComposerTest
 			MessageContent.builder().subject("jdoe answered you on example.org")
 				.content("Dear Jane Doe, jdoe writes: see you on Friday").build(),
 			message.getMessageContentModel());
+	}
+
+	@Test
+	void createEmailForMemberSendResponse_keepsTheAddressWhenTheTemplateIsMissing()
+	{
+		final InfoMessage message = EmailComposer.createEmailForMemberSendResponse(
+			"noreply@example.org", "example.org", "jdoe", "Jane Doe", "jane@example.org",
+			"see you on Friday", Locale.GERMAN);
+
+		assertAddressed(message);
+		assertNull(message.getMessageContentModel());
 	}
 
 	@Test
