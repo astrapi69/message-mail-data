@@ -110,7 +110,8 @@ public class MessageComposer
 		Map<String, Class<?>> aliases = new HashMap<>();
 		aliases.put("message", MessageContent.class);
 		String xmlString = new String(ReadFileExtensions.toByteArray(is), StandardCharsets.UTF_8);
-		MessageContent messageContent = XmlToObjectExtensions.toObject(xmlString, aliases);
+		MessageContent messageContent = XmlToObjectExtensions.toObject(xmlString, aliases,
+			MessageContent.class);
 		return messageContent;
 	}
 

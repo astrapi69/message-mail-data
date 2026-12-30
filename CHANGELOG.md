@@ -19,9 +19,9 @@ BREAKING:
   of SendMailTLS, and had no other use (#11)
 - mystic-crypt is no longer a dependency: SendMailTLS was its only user. It was an implementation
   dependency, so a consumer that used it through this library has to declare it itself
-- xstream-extensions 1.1 instead of xml-extensions 7.6, whose XStream helpers it took over:
+- xstream-extensions 2.0 instead of xml-extensions 7.6, whose XStream helpers it took over:
   MessageContent and MessageComposer call toObject and toXml instead of toObjectWithXStream and
-  toXmlWithXStream
+  toXmlWithXStream, and name MessageContent as the type they read, as xstream-extensions 2.0 wants it
 
 ADDED:
 
@@ -46,9 +46,9 @@ ADDED:
 
 CHANGED:
 
-- update gradle to version 9.7.0
-- update of email-tails to 7 (released 2026-10-31), file-worker to 19.1, jobj-core to 9.1, resourcebundle-core to 6.1,
-  lombok to 1.18.48, junit-jupiter to 6.1.3; xstream is lifted to 1.4.21
+- update gradle to version 9.9.4
+- update of email-tails to 7 (released 2026-10-31), file-worker to 21.1, jobj-core to 10.0, resourcebundle-core to 6.1,
+  lombok to 1.18.48, junit-jupiter to 6.1.3; xstream 1.4.21 comes with xstream-extensions
 - email-tails and velocity are api dependencies, since this library's public signatures name
   their types; jakarta.mail-api is declared because EmailSendProperties uses it directly
 - MessageComposer reads resources through ReadFileExtensions.toByteArray, the file-worker 19 form
