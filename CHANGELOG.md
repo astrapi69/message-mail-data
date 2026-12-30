@@ -52,6 +52,7 @@ CHANGED:
 - email-tails and velocity are api dependencies, since this library's public signatures name
   their types; jakarta.mail-api is declared because EmailSendProperties uses it directly
 - MessageComposer reads resources through ReadFileExtensions.toByteArray, the file-worker 19 form
+- the javadoc jar holds no web fonts any more, which made it about 4 MB larger; the pages use the fonts of the system
 
 REMOVED:
 
