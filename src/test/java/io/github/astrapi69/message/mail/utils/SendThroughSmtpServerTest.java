@@ -57,9 +57,13 @@ class SendThroughSmtpServerTest
 
 	private static final String PASSWORD = "the password of the test server";
 
+	/**
+	 * GreenMail offers STARTTLS unless told otherwise, with a certificate of its own that no trust
+	 * store knows, and the sender takes the offer and refuses the certificate
+	 */
 	@RegisterExtension
-	static final GreenMailExtension SMTP_SERVER = new GreenMailExtension(ServerSetupTest.SMTP)
-		.withConfiguration(
+	static final GreenMailExtension SMTP_SERVER = new GreenMailExtension(
+		ServerSetupTest.SMTP.startTlsEnabled(false)).withConfiguration(
 			GreenMailConfiguration.aConfig().withUser("sender@localhost", LOGIN, PASSWORD));
 
 	private static EmailConfiguration smtpServer()

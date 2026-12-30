@@ -52,7 +52,7 @@ public class MessageContent
 	{
 		Map<String, Class<?>> aliases = new HashMap<>();
 		aliases.put("message", MessageContent.class);
-		return XmlToObjectExtensions.toObject(xml, aliases);
+		return XmlToObjectExtensions.toObject(xml, aliases, MessageContent.class);
 	}
 
 	public String toXml()

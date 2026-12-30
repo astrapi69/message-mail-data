@@ -19,12 +19,6 @@ dependencies {
     implementation libs.resourcebundle.core
     implementation libs.velocity.extensions
     implementation libs.xstream.extensions
-    // xstream-extensions 1.1 takes an XStream in the overloads of toObject and toXml but declares
-    // xstream as a runtime dependency, so javac cannot resolve the overload without the class on
-    // the compile classpath (astrapi69/xstream-extensions#6: xstream belongs in api
-    // there). Declared here until that is fixed; 1.4.21 also closes the advisories open against the
-    // 1.4.19 it would otherwise pull
-    implementation libs.xstream
 
     testImplementation libs.bundles.unit.testing
     // an SMTP server inside the test JVM, so that the tests send without a network and without an
